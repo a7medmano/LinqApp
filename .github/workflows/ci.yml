@@ -1,0 +1,25 @@
+name: CI
+
+# A coursework project with no tests: the check is that it still compiles on the framework it claims.
+# It exists because a target framework that nobody builds is a claim, not a fact.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "11.0.x"
+      - name: Build
+        run: dotnet build "LinqApp.slnx" -c Release
