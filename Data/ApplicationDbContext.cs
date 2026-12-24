@@ -34,9 +34,19 @@ public partial class ApplicationDbContext : DbContext
 
     public virtual DbSet<Store> Stores { get; set; }
 
+    /// <summary>
+    /// The database this program reads. It was a literal, so the program could only ever run on the one
+    /// machine that had that SQL Server; LINQAPP_CONNECTION lets a run point somewhere else, which is
+    /// also what makes the program testable at all.
+    /// </summary>
+    public static string ConnectionString { get; } =
+        Environment.GetEnvironmentVariable("LINQAPP_CONNECTION") is { Length: > 0 } configured
+            ? configured
+            : "Server=.;Database=BikeStores537;Integrated Security=True;TrustServerCertificate=True;";
+
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
-        optionsBuilder.UseSqlServer("Server=.;Database=BikeStores537;Integrated Security=True;TrustServerCertificate=True;");
+        optionsBuilder.UseSqlServer(ConnectionString);
     }
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
