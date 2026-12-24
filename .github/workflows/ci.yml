@@ -1,7 +1,7 @@
 name: CI
 
-# A coursework project with no tests: the check is that it still compiles on the framework it claims.
-# It exists because a target framework that nobody builds is a claim, not a fact.
+# The build proves it compiles; the tests run the real program against a database that is not there and
+# check it says so, because this program was written against one SQL Server on one machine.
 
 on:
   push:
@@ -23,3 +23,5 @@ jobs:
           dotnet-version: "11.0.x"
       - name: Build
         run: dotnet build "LinqApp.slnx" -c Release
+      - name: Run the program's tests
+        run: dotnet test tests/LinqApp.Tests/LinqApp.Tests.csproj --logger "console;verbosity=normal"

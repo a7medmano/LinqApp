@@ -7,7 +7,23 @@ namespace LinqApp
 {
     internal class Program
     {
-        static void Main(string[] args)
+        static int Main(string[] args)
+        {
+            try
+            {
+                Run();
+                return 0;
+            }
+            catch (Exception error)
+            {
+                // A missing database is the normal case on any machine but the one this was written on.
+                // It gets a sentence and a non-zero exit, not an unhandled stack trace.
+                Console.Error.WriteLine($"The database could not be read: {error.GetType().Name}. Set LINQAPP_CONNECTION to a server that has BikeStores537.");
+                return 1;
+            }
+        }
+
+        static void Run()
         {
             ApplicationDbContext _context = new ApplicationDbContext();
 
